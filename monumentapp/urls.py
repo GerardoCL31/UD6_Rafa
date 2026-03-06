@@ -1,18 +1,19 @@
-from django.urls import path
-from rest_framework.permissions import AllowAny
-from rest_framework_simplejwt.views import TokenRefreshView
+from django.urls import re_path
 
 from .views import (
+    ApiRootView,
     CustomTokenObtainPairView,
+    CustomTokenRefreshView,
     MonumentListCreateView,
     MonumentRetrieveUpdateDeleteView,
     RegisterView,
 )
 
 urlpatterns = [
-    path("monuments", MonumentListCreateView.as_view(), name="monument-list-create"),
-    path("monuments/<int:pk>", MonumentRetrieveUpdateDeleteView.as_view(), name="monument-detail"),
-    path("register", RegisterView.as_view(), name="register"),
-    path("login", CustomTokenObtainPairView.as_view(permission_classes=[AllowAny]), name="login"),
-    path("refresh", TokenRefreshView.as_view(permission_classes=[AllowAny]), name="token-refresh"),
+    re_path(r"^$", ApiRootView.as_view(), name="api-root"),
+    re_path(r"^monuments/?$", MonumentListCreateView.as_view(), name="monument-list-create"),
+    re_path(r"^monuments/(?P<pk>\d+)/?$", MonumentRetrieveUpdateDeleteView.as_view(), name="monument-detail"),
+    re_path(r"^register/?$", RegisterView.as_view(), name="register"),
+    re_path(r"^login/?$", CustomTokenObtainPairView.as_view(), name="login"),
+    re_path(r"^refresh/?$", CustomTokenRefreshView.as_view(), name="token-refresh"),
 ]
